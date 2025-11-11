@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  web:
+    build: ./app
+    container_name: gestao_app
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db 
+    environment:
+      - MYSQL_HOST=db
+      - MYSQL_USER=root
+      - MYSQL_PASSWORD=1234
+      - MYSQL_DB=gestao_academica
+    networks:
+      - rede_local
+
+  db:
+    image: mysql:8.0
+    container_name: flask_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: 1234
+      MYSQL_DATABASE: gestao_academica
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - rede_local
+
+volumes:
+  db_data:
+
+networks:
+  rede_local:
+    driver: bridge
